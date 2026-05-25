@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Irish Jade Tenio — Virtual Assistant & Remote Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F5F0;
+    --white: #FFFFFF;
+    --ink: #1A1A18;
+    --ink-light: #4A4A46;
+    --ink-muted: #8A8A84;
+    --accent: #2D6A4F;
+    --accent-light: #E8F5EE;
+    --accent-mid: #52B788;
+    --border: #E2DED6;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--ink-light);
+    text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 2rem 60px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-light);
+    padding: 6px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 16px; color: var(--ink-light); line-height: 1.8;
+    margin-bottom: 2rem; max-width: 440px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--white);
+    padding: 14px 28px; border-radius: 4px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    letter-spacing: 0.02em; transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: #245a42; transform: translateY(-1px); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--serif); font-size: 2.2rem; color: var(--ink); display: block;
+  }
+  .stat-label { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 1rem; align-items: flex-end;
+  }
+  .hero-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+    width: 100%; max-width: 340px;
+    animation: floatUp 0.6s ease both;
+  }
+  .hero-card:nth-child(2) { animation-delay: 0.15s; margin-right: 2rem; }
+  .hero-card:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--accent-light); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .card-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+  .hero-card h4 { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .hero-card p { font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
+
+  /* SECTIONS */
+  section { padding: 80px 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--ink); margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-sub { font-size: 15px; color: var(--ink-light); max-width: 540px; line-height: 1.8; }
+
+  /* SERVICES */
+  #services { background: var(--white); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service-card:hover { border-color: var(--accent-mid); transform: translateY(-3px); }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--accent-light); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .service-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+  .service-card h3 { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+  .service-card p { font-size: 13px; color: var(--ink-light); line-height: 1.7; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--cream); }
+  .timeline { margin-top: 3rem; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    padding-left: 2rem; margin-bottom: 2.5rem; position: relative;
+  }
+  .timeline-dot {
+    position: absolute; left: -5px; top: 8px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--cream);
+  }
+  .timeline-meta { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.03em; margin-bottom: 4px; }
+  .timeline-role { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .timeline-company { font-size: 13px; color: var(--accent); margin-bottom: 10px; }
+  .timeline-desc { font-size: 13px; color: var(--ink-light); line-height: 1.75; max-width: 680px; }
+
+  /* SKILLS */
+  #skills { background: var(--white); }
+  .skills-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; margin-top: 3rem; align-items: start;
+  }
+  .skill-group { margin-bottom: 2rem; }
+  .skill-group-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-muted); margin-bottom: 12px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-size: 12px; color: var(--ink-light);
+    background: var(--cream); border: 1px solid var(--border);
+    padding: 5px 14px; border-radius: 20px;
+  }
+  .highlight-box {
+    background: var(--accent); border-radius: 12px; padding: 2rem;
+    color: var(--white);
+  }
+  .highlight-box h3 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 1rem; font-weight: 400; }
+  .highlight-box p { font-size: 14px; line-height: 1.8; opacity: 0.88; margin-bottom: 1.5rem; }
+  .highlight-list { list-style: none; }
+  .highlight-list li {
+    font-size: 13px; opacity: 0.9; padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .highlight-list li::before { content: '→'; opacity: 0.7; flex-shrink: 0; }
+
+  /* CONTACT */
+  #contact { background: var(--ink); color: var(--white); }
+  #contact .section-eyebrow { color: var(--accent-mid); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-sub { color: rgba(255,255,255,0.6); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; margin-top: 3rem; align-items: start;
+  }
+  .contact-info-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .contact-ico {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-ico svg { width: 16px; height: 16px; stroke: var(--accent-mid); fill: none; stroke-width: 1.8; }
+  .contact-info-item h4 { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+  .contact-info-item p { font-size: 14px; color: rgba(255,255,255,0.85); }
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px; padding: 12px 16px;
+    font-family: var(--sans); font-size: 14px; color: var(--white);
+    outline: none; transition: border-color 0.2s; resize: none;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--accent-mid); }
+  .contact-form textarea { height: 110px; }
+  .form-btn {
+    background: var(--accent); color: var(--white); border: none;
+    padding: 13px 28px; border-radius: 4px; font-family: var(--sans);
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: background 0.2s; letter-spacing: 0.02em; align-self: flex-start;
+  }
+  .form-btn:hover { background: #245a42; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.5rem 2rem; text-align: center;
+    font-size: 12px; color: rgba(255,255,255,0.35);
+  }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Irish Jade Tenio</span>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-tag">Available for Remote Work · U.S. Clients</span>
+      <h1>Virtual Assistant &amp; <em>Remote Specialist</em></h1>
+      <p class="hero-sub">Technical support, healthcare operations, and customer service — all in one reliable professional. 13+ years serving U.S. clients across multiple time zones.</p>
+      <a href="#contact" class="hero-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        Get in Touch
+      </a>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">13+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div>
+          <span class="stat-num">5</span>
+          <span class="stat-label">Companies Served</span>
+        </div>
+        <div>
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Remote Ready</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h4>Technical Support</h4>
+        <p>Microsoft 365, Windows OS, Surface devices — Tier 1 &amp; Tier 2 support</p>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h4>Healthcare VA</h4>
+        <p>Prior authorization, EHR management, credentialing &amp; HIPAA compliance</p>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h4>Customer Service</h4>
+        <p>Telecom &amp; clinic support, appointment setting, cross-timezone communication</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-eyebrow">What I Offer</p>
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">A broad range of remote support services built on real experience — not just a skills list.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>M365 & Technical Support</h3>
+        <p>Troubleshooting Microsoft 365, Teams, Outlook, Windows OS, and Surface devices. Software, hardware, network, and account support for global users.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        </div>
+        <h3>Prior Authorization & EHR</h3>
+        <p>End-to-end prior auth management, HIPAA-compliant EHR documentation, prescription refills, and Chronic Care Management enrollment.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3>Credentialing & Payer Enrollment</h3>
+        <p>License verification, document submission, and approval tracking with insurance payers. Keeping providers compliant and enrolled.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </div>
+        <h3>Appointment Setting & Scheduling</h3>
+        <p>Inbound call handling, consultation scheduling, appointment reminders, and patient intake — keeping clinics running smoothly.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        </div>
+        <h3>Customer Service & Support</h3>
+        <p>Professional frontline support for U.S. clients — billing, troubleshooting, retention, and escalation handling across telecom and healthcare.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <h3>Remote Admin & Coordination</h3>
+        <p>Cross-timezone coordination, SOP-following, data entry, referral coordination, and patient communication — accurate and professional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-eyebrow">Work History</p>
+      <h2 class="section-title">Experience</h2>
+      <p class="section-sub">Over a decade of consistent remote work for U.S. clients across tech, healthcare, and customer service.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <p class="timeline-meta">Mar 2022 – Mar 2026 · Remote</p>
+        <p class="timeline-role">Virtual Clinical Pharmacist Assistant</p>
+        <p class="timeline-company">Rx Consultants Plus, LLC</p>
+        <p class="timeline-desc">Managed prior authorizations from intake to approval, served as point of contact between patients and insurance providers, maintained HIPAA-compliant EHRs, assisted with credentialing and payer enrollment, and enrolled patients in CCM programs.</p>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <p class="timeline-meta">Feb 2023 – Feb 2025 · Remote</p>
+        <p class="timeline-role">Technical Support Associate – M365 Admin Support</p>
+        <p class="timeline-company">Upwork (U.S. Clients)</p>
+        <p class="timeline-desc">Delivered remote M365 and Windows/Mac support to U.S. clients — resolving software, hardware, and network issues, managing accounts and subscriptions, and communicating technical solutions clearly to non-technical users.</p>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <p class="timeline-meta">Nov 2022 – Apr 2025 · Remote</p>
+        <p class="timeline-role">Appointment Setter</p>
+        <p class="timeline-company">Magic Careers</p>
+        <p class="timeline-desc">Handled inbound patient calls, scheduled consultations, sent reminders, guided patients through online booking, and coordinated logistics between patients and clinic staff following structured SOPs.</p>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <p class="timeline-meta">Jun 2013 – Mar 2022 · Cebu City, Philippines</p>
+        <p class="timeline-role">Technical Support Advocate – Surface Commercial | M365 | Windows</p>
+        <p class="timeline-company">Concentrix</p>
+        <p class="timeline-desc">Provided Tier 1 and Tier 2 technical support for Microsoft 365, Teams, Outlook, Windows OS, and Surface devices to a global customer base. Consistently recognized as Top Agent and Top 100 Employee.</p>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <p class="timeline-meta">Jun 2010 – Jul 2013 · Cebu City, Philippines</p>
+        <p class="timeline-role">Customer Service Representative</p>
+        <p class="timeline-company">Qualfon Philippines Inc · Tracfone | Straight Talk | Simple Mobile</p>
+        <p class="timeline-desc">Provided frontline support to U.S. mobile subscribers — handling billing, troubleshooting, escalations, and customer retention across three prepaid telecom brands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-eyebrow">Capabilities</p>
+      <h2 class="section-title">Skills & Tools</h2>
+    </div>
+    <div class="skills-layout">
+      <div class="fade-in">
+        <div class="skill-group">
+          <p class="skill-group-label">Technical Support</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Microsoft 365</span>
+            <span class="skill-tag">Windows OS</span>
+            <span class="skill-tag">Surface Devices</span>
+            <span class="skill-tag">Microsoft Teams</span>
+            <span class="skill-tag">Outlook</span>
+            <span class="skill-tag">Tier 1 & 2 Support</span>
+            <span class="skill-tag">Network Troubleshooting</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-label">Healthcare Operations</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Prior Authorization</span>
+            <span class="skill-tag">EHR Management</span>
+            <span class="skill-tag">HIPAA Compliance</span>
+            <span class="skill-tag">Credentialing</span>
+            <span class="skill-tag">Payer Enrollment</span>
+            <span class="skill-tag">CCM Enrollment</span>
+            <span class="skill-tag">Patient Coordination</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-label">Customer & Admin</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Appointment Setting</span>
+            <span class="skill-tag">Inbound Call Handling</span>
+            <span class="skill-tag">SOP Adherence</span>
+            <span class="skill-tag">Cross-Timezone Support</span>
+            <span class="skill-tag">Data Entry</span>
+            <span class="skill-tag">Remote Collaboration</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="highlight-box">
+          <h3>Why work with me?</h3>
+          <p>I bring 13+ years of real, remote experience supporting U.S. clients — not just a list of tools, but the reliability and professionalism that comes with it.</p>
+          <ul class="highlight-list">
+            <li>Consistent U.S. client experience since 2010</li>
+            <li>Fluent English communication, written and verbal</li>
+            <li>HIPAA-trained and compliance-aware</li>
+            <li>Award-winning performance at Concentrix</li>
+            <li>Comfortable with high-volume, multi-task environments</li>
+            <li>BSN graduate — strong healthcare foundation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-eyebrow">Let's Work Together</p>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Available for remote roles, contract work, and freelance projects. U.S. time zones preferred.</p>
+    </div>
+    <div class="contact-grid fade-in">
+      <div>
+        <div class="contact-info-item">
+          <div class="contact-ico">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Location</h4>
+            <p>Cebu City, Philippines</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-ico">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          </div>
+          <div>
+            <h4>Availability</h4>
+            <p>Open to remote work · U.S. clients</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-ico">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div>
+            <h4>LinkedIn</h4>
+            <p>linkedin.com/in/irishjadetenio</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Your email" required />
+          <input type="text" placeholder="Subject" />
+          <textarea placeholder="Tell me about the role or project..."></textarea>
+          <button type="submit" class="form-btn">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Irish Jade Tenio · Virtual Assistant & Remote Specialist · Cebu City, Philippines</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-btn');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#52B788';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+</script>
+</body>
+</html>
